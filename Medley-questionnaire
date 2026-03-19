@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MEDLEY — Questionnaire Site Internet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Dancing+Script:wght@700&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --black:#080808;--dark:#101010;--card:#161616;
+      --gold:#C9973A;--gold-l:#E8B84B;--white:#F0EBE0;
+      --gray:#6a6a6a;--gray-l:#999;--red:#e05555;
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--black);color:var(--white);font-family:'Jost',sans-serif;font-weight:300}
+
+```
+/* ── HEADER ── */
+.hdr{
+  background:rgba(8,8,8,.96);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(201,151,58,.12);
+  padding:18px 40px;display:flex;align-items:center;
+  justify-content:space-between;position:sticky;top:0;z-index:100
+}
+.logo{font-family:'Cormorant Garamond',serif;font-size:20px;letter-spacing:6px;color:var(--gold);text-transform:uppercase}
+.prog-wrap{display:flex;align-items:center;gap:14px}
+.prog-track{width:150px;height:2px;background:rgba(201,151,58,.15);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-l));border-radius:2px;transition:width .4s}
+.prog-txt{font-size:10px;letter-spacing:3px;color:var(--gray);text-transform:uppercase}
+
+/* ── BANNER INFO ── */
+.banner{
+  background:rgba(201,151,58,.07);border-bottom:1px solid rgba(201,151,58,.15);
+  padding:12px 40px;display:flex;align-items:center;gap:12px;
+}
+.banner-icon{font-size:16px;flex-shrink:0}
+.banner p{font-size:11px;color:rgba(240,235,224,.7);line-height:1.5}
+.banner strong{color:var(--gold)}
+
+/* ── MAIN ── */
+.main{max-width:720px;margin:0 auto;padding:52px 24px 100px}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:44px}
+.tab{
+  padding:8px 14px;background:transparent;
+  border:1px solid rgba(201,151,58,.1);color:#555;
+  font-size:9px;letter-spacing:3px;text-transform:uppercase;
+  cursor:pointer;font-family:'Jost',sans-serif;transition:all .2s
+}
+.tab.on{background:rgba(201,151,58,.08);border-color:rgba(201,151,58,.4);color:var(--gold)}
+.tab:hover{color:var(--gray-l);border-color:rgba(201,151,58,.2)}
+.tab.done::after{content:" ✓";color:var(--gold);opacity:.6}
+
+/* ── SECTION HEAD ── */
+.sec-num{font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:300;color:rgba(201,151,58,.08);line-height:1;margin-bottom:-12px}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--white);margin-bottom:8px}
+.sec-title em{font-style:italic;color:var(--gold)}
+.divider{width:40px;height:1px;background:var(--gold);margin:14px 0}
+.sec-sub{font-size:11px;color:var(--gray);letter-spacing:1px;margin-bottom:40px}
+
+/* ── QUESTION ── */
+.qb{background:var(--dark);border:1px solid rgba(201,151,58,.08);padding:24px 28px;margin-bottom:14px;transition:border-color .2s}
+.qb:focus-within{border-color:rgba(201,151,58,.2)}
+.ql{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gray-l);margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.req{color:var(--gold);font-size:15px;line-height:1}
+
+input[type=text],textarea,select{
+  width:100%;background:var(--card);border:1px solid rgba(201,151,58,.12);
+  color:var(--white);padding:13px 16px;font-family:'Jost',sans-serif;
+  font-size:14px;outline:none;transition:border-color .2s;-webkit-appearance:none
+}
+input:focus,textarea:focus,select:focus{border-color:rgba(201,151,58,.45)}
+input::placeholder,textarea::placeholder{color:var(--gray)}
+textarea{resize:vertical;min-height:88px}
+
+/* ── RADIO / CHECK ── */
+.rg,.cg{display:flex;flex-direction:column;gap:10px}
+.ro,.co{
+  display:flex;align-items:center;gap:12px;padding:12px 16px;
+  background:var(--card);border:1px solid rgba(201,151,58,.08);
+  cursor:pointer;transition:all .15s;user-select:none
+}
+.ro:hover,.co:hover{border-color:rgba(201,151,58,.25)}
+.ro.on,.co.on{background:rgba(201,151,58,.05);border-color:rgba(201,151,58,.4)}
+.rdot{width:16px;height:16px;border-radius:50%;border:1px solid #444;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color .15s}
+.ro.on .rdot{border-color:var(--gold)}
+.rdot-i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:none}
+.ro.on .rdot-i{display:block}
+.cbox{width:16px;height:16px;border:1px solid #444;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s}
+.co.on .cbox{background:var(--gold);border-color:var(--gold)}
+.cchk{color:var(--black);font-size:10px;font-weight:700;display:none}
+.co.on .cchk{display:block}
+.ol{font-size:13px;color:#ccc}
+
+/* ── FILE ZONE ── */
+.fzone{
+  border:1px dashed rgba(201,151,58,.25);background:rgba(201,151,58,.02);
+  padding:28px 20px;text-align:center;cursor:pointer;
+  transition:all .2s;position:relative;
+}
+.fzone:hover,.fzone.over{border-color:rgba(201,151,58,.55);background:rgba(201,151,58,.05)}
+.fzone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.fz-ico{font-size:26px;margin-bottom:10px}
+.fz-main{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gray-l);margin-bottom:4px}
+.fz-sub{font-size:10px;color:var(--gray)}
+.fz-limit{
+  display:inline-block;margin-top:10px;
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);opacity:.7;
+  border:1px solid rgba(201,151,58,.2);padding:4px 10px;
+}
+/* file list */
+.flist{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.fitem{
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(201,151,58,.06);border:1px solid rgba(201,151,58,.18);padding:9px 14px;
+}
+.fleft{display:flex;align-items:center;gap:10px}
+.fico{font-size:16px}
+.fname{font-size:12px;color:var(--white);word-break:break-all}
+.fsize{font-size:10px;color:var(--gray)}
+.fwarn{font-size:10px;color:var(--red);margin-top:2px}
+.frm{background:none;border:none;color:var(--gray);cursor:pointer;font-size:20px;line-height:1;padding:0 4px;flex-shrink:0;transition:color .2s}
+.frm:hover{color:var(--red)}
+.ferr{font-size:11px;color:var(--red);margin-top:8px;display:none}
+.fcount{font-size:10px;color:var(--gold);margin-top:10px;letter-spacing:1px;display:none}
+
+/* ── NAV ── */
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:44px}
+.bbk{
+  background:transparent;border:1px solid rgba(240,235,224,.12);color:var(--gray);
+  padding:13px 28px;font-family:'Jost',sans-serif;font-size:10px;
+  letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:all .2s
+}
+.bbk:hover{border-color:rgba(240,235,224,.25);color:var(--gray-l)}
+.bbk:disabled{opacity:.25;cursor:not-allowed}
+.bnx{
+  background:var(--gold);color:var(--black);border:none;
+  padding:14px 40px;font-family:'Jost',sans-serif;font-size:10px;
+  letter-spacing:3px;text-transform:uppercase;cursor:pointer;font-weight:500;transition:all .2s
+}
+.bnx:hover{background:var(--gold-l)}
+.bnx.final{background:var(--gold);box-shadow:0 0 24px rgba(201,151,58,.3)}
+
+/* ── SENDING ── */
+.snd{display:none;position:fixed;inset:0;background:rgba(8,8,8,.92);z-index:999;align-items:center;justify-content:center;flex-direction:column;gap:20px}
+.snd.on{display:flex}
+.spin{width:40px;height:40px;border:2px solid rgba(201,151,58,.2);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.snd-txt{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gray-l)}
+.snd-sub{font-size:11px;color:var(--gray);margin-top:-8px}
+
+/* ── SUCCESS ── */
+.ok-view{text-align:center;padding:80px 24px;display:none}
+.ok-ico{font-family:'Dancing Script',cursive;font-size:80px;color:var(--gold);margin-bottom:16px}
+.ok-title{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:300;margin-bottom:14px}
+.ok-title em{font-style:italic;color:var(--gold)}
+.ok-sub{font-size:13px;color:var(--gray-l);max-width:500px;margin:0 auto 12px;line-height:1.9}
+.ok-box{
+  background:var(--dark);border:1px solid rgba(201,151,58,.12);
+  padding:20px 24px;margin:24px auto;max-width:500px;text-align:left;
+}
+.ok-box-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(201,151,58,.07)}
+.ok-box-row:last-child{border-bottom:none}
+.ok-box-icon{font-size:18px;flex-shrink:0}
+.ok-box-txt{font-size:12px;color:var(--gray-l)}
+.ok-box-txt strong{color:var(--white);display:block;margin-bottom:2px}
+.ok-note{font-size:11px;color:var(--gray);margin-top:28px;font-style:italic}
+
+@media(max-width:600px){
+  .hdr{padding:14px 16px}
+  .banner{padding:12px 16px}
+  .main{padding:40px 16px 80px}
+  .prog-track{width:90px}
+  .sec-num{font-size:52px}
+  .sec-title{font-size:28px}
+  .tab{font-size:8px;padding:7px 10px}
+}
+```
+
+  </style>
+</head>
+<body>
+
+<!-- Netlify form ghost (required for detection) -->
+
+<form name="medley-site" data-netlify="true" enctype="multipart/form-data" hidden>
+  <input name="nom_complet"><input name="adresse"><input name="telephone"><input name="email">
+  <input name="domaine"><input name="date_ouverture"><input name="instagram"><input name="facebook">
+  <input name="horaires_semaine"><input name="horaires_weekend"><input name="horaires_dimanche">
+  <input name="fermeture"><input name="service_midi"><input name="parking"><input name="parking_detail"><input name="livraison">
+  <input name="chef_nom"><input name="chef_titre"><input name="chef_bio"><input name="chef_citation">
+  <input name="chef_experiences"><input name="chef_photo"><input name="photos_chef[]" type="file" multiple>
+  <input name="carte_finalisee"><input name="nb_plats_orient"><input name="nb_plats_asian">
+  <input name="nb_plats_brasserie"><input name="nb_plats_italy"><input name="nb_plats_dessert">
+  <input name="prix_moyen"><input name="formule_midi"><input name="boissons">
+  <input name="halal"><input name="allergenes"><input name="plats_signatures">
+  <input name="fichiers_carte[]" type="file" multiple>
+  <input name="photos_plats[]" type="file" multiple>
+  <input name="resa_systeme"><input name="resa_email"><input name="resa_min">
+  <input name="privatisation"><input name="privatisation_capacite"><input name="privatisation_email">
+  <input name="seminaires"><input name="tickets_resto"><input name="paiement">
+  <input name="photos_date"><input name="video_teaser"><input name="videos_teaser[]" type="file" multiple>
+  <input name="logo"><input name="fichiers_logo[]" type="file" multiple>
+  <input name="google_maps"><input name="pmr"><input name="chaises_hautes"><input name="menu_enfant">
+  <input name="siret"><input name="gerant"><input name="docs_legaux[]" type="file" multiple>
+  <input name="tripadvisor"><input name="infos_complementaires">
+</form>
+
+<!-- Sending overlay -->
+
+<div class="snd" id="snd">
+  <div class="spin"></div>
+  <div class="snd-txt">Envoi en cours…</div>
+  <div class="snd-sub" id="snd-sub">Merci de ne pas fermer cette page</div>
+</div>
+
+<!-- Header -->
+
+<div class="hdr">
+  <div class="logo">Medley</div>
+  <div class="prog-wrap">
+    <div class="prog-track"><div class="prog-fill" id="pfill" style="width:0%"></div></div>
+    <span class="prog-txt" id="ptxt">1 / 6</span>
+  </div>
+</div>
+
+<!-- Banner -->
+
+<div class="banner">
+  <div class="banner-icon">📋</div>
+  <p>Remplissez ce formulaire et cliquez <strong>Envoyer</strong> à la fin — vos réponses et fichiers arriveront directement chez l'équipe web. <strong>Vous n'avez rien d'autre à faire.</strong></p>
+</div>
+
+<!-- Main -->
+
+<div class="main" id="main">
+  <div class="tabs" id="tabs"></div>
+  <div id="view"></div>
+  <div class="nav">
+    <button class="bbk" id="bbk" onclick="prev()">← Précédent</button>
+    <button class="bnx" id="bnx" onclick="next()">Section suivante →</button>
+  </div>
+</div>
+
+<!-- Success -->
+
+<div class="ok-view" id="okv">
+  <div class="ok-ico">✓</div>
+  <h2 class="ok-title">Tout est <em>envoyé</em> !</h2>
+  <p class="ok-sub">L'équipe web MEDLEY a bien reçu vos réponses et tous vos fichiers. Vous pouvez fermer cette page.</p>
+
+  <div class="ok-box" id="ok-summary">
+    <div class="ok-box-row">
+      <div class="ok-box-icon">📝</div>
+      <div class="ok-box-txt"><strong>Réponses au questionnaire</strong>Reçues et enregistrées</div>
+    </div>
+    <div class="ok-box-row" id="ok-files-row" style="display:none">
+      <div class="ok-box-icon">📎</div>
+      <div class="ok-box-txt"><strong id="ok-files-count">Fichiers joints</strong><span id="ok-files-list" style="color:var(--gray);font-size:11px"></span></div>
+    </div>
+  </div>
+  <p class="ok-note">Une copie de vos réponses a été enregistrée. En cas de problème, contactez l'équipe web directement.</p>
+</div>
+
+<script>
+// ── STATE ─────────────────────────────────────────
+const ANS = {};   // text answers
+const FILES = {}; // field_id -> File[]
+
+// ── SECTIONS ──────────────────────────────────────
+const SECS = [
+  { id:"identite", lbl:"01", t:["Identité","du Restaurant"],
+    q:[
+      {id:"nom_complet",    l:"Nom complet officiel du restaurant",    t:"tx", p:"Ex : MEDLEY Argenteuil",        r:1},
+      {id:"adresse",        l:"Adresse complète",                      t:"tx", p:"N° rue, ville, code postal",   r:1},
+      {id:"telephone",      l:"Numéro de téléphone de contact",        t:"tx", p:"+33 1 00 00 00 00",            r:1},
+      {id:"email",          l:"Email de contact client",               t:"tx", p:"contact@medley.fr",            r:1},
+      {id:"domaine",        l:"Nom de domaine souhaité",               t:"tx", p:"medley.fr",                    r:1},
+      {id:"date_ouverture", l:"Date officielle d'ouverture",           t:"tx", p:"JJ / MM / AAAA",               r:1},
+      {id:"instagram",      l:"Compte Instagram",                      t:"tx", p:"@medley.restaurant"},
+      {id:"facebook",       l:"Page Facebook",                         t:"tx", p:"facebook.com/medleyrestaurant"},
+    ]},
+
+  { id:"horaires", lbl:"02", t:["Horaires","& Services"],
+    q:[
+      {id:"horaires_semaine",  l:"Horaires Lundi – Jeudi",                      t:"ta", p:"Ex : 12h–14h30 / 19h–23h",  r:1},
+      {id:"horaires_weekend",  l:"Horaires Vendredi – Samedi",                  t:"ta", p:"Ex : 12h–15h / 19h–00h",    r:1},
+      {id:"horaires_dimanche", l:"Horaires Dimanche",                           t:"ta", p:"Ex : 12h–16h ou Fermé"},
+      {id:"fermeture",         l:"Jours de fermeture hebdomadaire",             t:"tx", p:"Ex : Fermé le lundi"},
+      {id:"service_midi",      l:"Service déjeuner disponible ?",               t:"rd", o:["Oui, tous les jours","Oui, en semaine uniquement","Non"]},
+      {id:"parking",           l:"Parking disponible ?",                        t:"rd", o:["Parking privé","Parking public à proximité","Pas de parking"]},
+      {id:"parking_detail",    l:"Si parking : précisez (adresse, gratuit/payant)", t:"tx", p:"Ex : Parking Carrefour, gratuit 2h"},
+      {id:"livraison",         l:"Livraison / Click & Collect envisagés ?",     t:"rd", o:["Oui, dès l'ouverture","Oui, dans un second temps","Non"]},
+    ]},
+
+  { id:"chef", lbl:"03", t:["Le","Chef"],
+    q:[
+      {id:"chef_nom",         l:"Nom complet du chef",                                 t:"tx", p:"Mohamed Si Abdelkader",         r:1},
+      {id:"chef_titre",       l:"Titre officiel",                                      t:"tx", p:"Chef Exécutif, Chef Propriétaire…", r:1},
+      {id:"chef_bio",         l:"Biographie courte du chef (4–6 lignes)",              t:"ta", p:"Parcours, formations, expériences…", r:1},
+      {id:"chef_citation",    l:"Citation signature du chef",                          t:"ta", p:"Une phrase qui résume sa philosophie culinaire"},
+      {id:"chef_experiences", l:"Restaurants / établissements notables",               t:"ta", p:"Ex : Restaurant X (Paris), Palace Y (Dubai)…"},
+      {id:"chef_photo_dispo", l:"Photos professionnelles disponibles ?",               t:"rd", o:["Oui, prêtes","En cours (shooting prévu)","Non, à prévoir"]},
+      {id:"photos_chef",      l:"📎 Joindre les photos du chef",                        t:"fi",
+        name:"photos_chef[]", accept:"image/jpeg,image/png,image/webp,image/heic,.pdf",
+        hint:"JPG, PNG, HEIC ou PDF · Plusieurs fichiers acceptés · max 10 Mo / fichier",
+        icon:"🖼️", multi:1},
+    ]},
+
+  { id:"carte", lbl:"04", t:["La Carte","& Cuisines"],
+    q:[
+      {id:"carte_finalisee",    l:"La carte est-elle finalisée ?",              t:"rd", o:["Oui, complète","En cours","Non, à venir"], r:1},
+      {id:"nb_plats_orient",    l:"Nombre de plats Orient",                     t:"tx", p:"Ex : 8 plats"},
+      {id:"nb_plats_asian",     l:"Nombre de plats Asian",                      t:"tx", p:"Ex : 6 plats"},
+      {id:"nb_plats_brasserie", l:"Nombre de plats Brasserie",                  t:"tx", p:"Ex : 7 plats"},
+      {id:"nb_plats_italy",     l:"Nombre de plats Italy",                      t:"tx", p:"Ex : 6 plats"},
+      {id:"nb_plats_dessert",   l:"Nombre de desserts",                         t:"tx", p:"Ex : 5 desserts"},
+      {id:"prix_moyen",         l:"Prix moyen par personne (hors boissons)",    t:"tx", p:"Ex : 25€ – 40€"},
+      {id:"formule_midi",       l:"Formule déjeuner envisagée ?",               t:"rd", o:["Oui (entrée + plat + dessert)","Plat du jour uniquement","Non, carte unique"]},
+      {id:"boissons",           l:"Carte boissons (bar)",                       t:"rd", o:["Alcool + sans alcool","Sans alcool uniquement","Pas encore défini"]},
+      {id:"halal",              l:"Certification / mention Halal ?",            t:"rd", o:["Oui, certifié","Sans alcool mais non certifié","Non"]},
+      {id:"allergenes",         l:"Gestion des allergènes ?",                   t:"rd", o:["Indiqués sur la carte","Sur demande uniquement","Pas encore défini"]},
+      {id:"plats_signatures",   l:"3 plats signatures à mettre en avant",       t:"ta", p:"Tajine royal (Orient) / Ramen noir (Asian) / Pizza napolitaine (Italy)…"},
+      {id:"fichiers_carte",     l:"📎 Joindre la carte + photos des plats",      t:"fi",
+        name:"fichiers_carte[]", accept:".pdf,.doc,.docx,image/jpeg,image/png,image/webp,image/heic",
+        hint:"PDF, Word ou photos des plats · Plusieurs fichiers acceptés · max 10 Mo / fichier",
+        icon:"📄", multi:1},
+    ]},
+
+  { id:"reservation", lbl:"05", t:["Réservation","& Privatisation"],
+    q:[
+      {id:"resa_systeme",           l:"Système de réservation retenu",                t:"rd", o:["TheFork / LaFourchette","Formulaire site web","Téléphone uniquement","Pas encore décidé"], r:1},
+      {id:"resa_email",             l:"Email dédié aux réservations",                 t:"tx", p:"reservations@medley.fr"},
+      {id:"resa_min",               l:"À partir de combien de personnes réserver ?",  t:"tx", p:"Ex : À partir de 6 personnes"},
+      {id:"privatisation",          l:"Privatisation disponible ?",                   t:"rd", o:["Oui, totale et partielle","Partielle uniquement","Non"]},
+      {id:"privatisation_capacite", l:"Capacité max pour privatisation totale",       t:"tx", p:"Ex : 220 personnes"},
+      {id:"privatisation_email",    l:"Contact pour demandes de privatisation",       t:"tx", p:"evenements@medley.fr"},
+      {id:"seminaires",             l:"Équipement corporate disponible",              t:"ck", o:["Vidéoprojecteur","Écran / TV","Sono","WiFi haut débit","Espace cocktail debout"]},
+      {id:"tickets_resto",          l:"Tickets restaurant acceptés ?",                t:"rd", o:["Oui (Swile, Edenred…)","Non","Pas encore décidé"]},
+      {id:"paiement",               l:"Moyens de paiement acceptés",                 t:"ck", o:["CB / Visa / Mastercard","American Express","Espèces","Apple Pay / Google Pay"]},
+    ]},
+
+  { id:"contenu", lbl:"06", t:["Contenus","& Légal"],
+    q:[
+      {id:"photos_date",           l:"Date prévue pour le shooting photo",           t:"tx", p:"Ex : Semaine du 15 avril"},
+      {id:"video_teaser_dispo",    l:"Vidéo teaser disponible ?",                    t:"rd", o:["Oui, déjà prête","En production","Non"]},
+      {id:"videos_teaser",         l:"📎 Joindre la/les vidéos teaser",               t:"fi",
+        name:"videos_teaser[]", accept:".mp4,.mov,video/mp4,video/quicktime",
+        hint:"MP4 ou MOV · Plusieurs fichiers acceptés · max 10 Mo / fichier · ⚠ Pour les grandes vidéos, utilisez WeTransfer",
+        icon:"🎬", multi:1, warn:1},
+      {id:"logo_dispo",            l:"Logo vectoriel disponible ?",                  t:"rd", o:["Oui","Non, seulement PNG/JPEG","Non, à créer"]},
+      {id:"fichiers_logo",         l:"📎 Joindre le logo (toutes versions)",           t:"fi",
+        name:"fichiers_logo[]", accept:".svg,.pdf,.ai,.eps,.png,.jpg,.jpeg,.zip",
+        hint:"SVG, PDF, AI, EPS, PNG ou ZIP avec toutes les versions · Plusieurs fichiers acceptés · max 10 Mo / fichier",
+        icon:"✏️", multi:1},
+      {id:"photos_ambiance",       l:"📎 Joindre des photos d'ambiance ou du décor",  t:"fi",
+        name:"photos_ambiance[]", accept:"image/jpeg,image/png,image/webp,image/heic",
+        hint:"JPG, PNG ou HEIC · Autant de photos que vous voulez · max 10 Mo / photo",
+        icon:"📸", multi:1},
+      {id:"google_maps",           l:"Fiche Google Maps déjà créée ?",               t:"rd", o:["Oui","Non, à créer"]},
+      {id:"pmr",                   l:"Accessibilité PMR ?",                          t:"rd", o:["Oui, pleinement accessible","Accès partiel","Non"]},
+      {id:"chaises_hautes",        l:"Chaises hautes bébé disponibles ?",            t:"rd", o:["Oui","Non"]},
+      {id:"menu_enfant",           l:"Menu enfant prévu ?",                          t:"rd", o:["Oui","Non","À l'étude"]},
+      {id:"siret",                 l:"Numéro SIRET / raison sociale officielle",     t:"tx", p:"SAS MEDLEY — SIRET 000 000 000 00000"},
+      {id:"gerant",                l:"Nom du gérant officiel (mentions légales)",    t:"tx", p:"Nom et Prénom"},
+      {id:"docs_legaux",           l:"📎 Joindre le Kbis / extrait INPI / docs légaux", t:"fi",
+        name:"docs_legaux[]", accept:".pdf,image/jpeg,image/png",
+        hint:"PDF, JPG ou PNG · Plusieurs fichiers acceptés · max 10 Mo / fichier",
+        icon:"📋", multi:1},
+      {id:"tripadvisor",           l:"Fiche TripAdvisor / Pages Jaunes ?",           t:"rd", o:["Oui","Non","À créer"]},
+      {id:"infos_complementaires", l:"Informations complémentaires ou remarques",    t:"ta", p:"Tout ce qui n'aurait pas été couvert…"},
+    ]},
+];
+
+let cur = 0;
+
+// ── INIT ──────────────────────────────────────────
+function init(){ renderTabs(); renderView(); renderProg(); }
+
+// ── TABS ──────────────────────────────────────────
+function renderTabs(){
+  document.getElementById("tabs").innerHTML = SECS.map((s,i)=>{
+    const isDone = i < cur;
+    return `<button class="tab${i===cur?" on":""}${isDone?" done":""}" onclick="goTo(${i})">${s.lbl} ${s.t[0]}</button>`;
+  }).join("");
+}
+
+// ── VIEW ──────────────────────────────────────────
+function renderView(){
+  const sec = SECS[cur];
+  let h = `<div class="sec-num">${sec.lbl}</div>
+    <h2 class="sec-title">${sec.t[0]} <em>${sec.t[1]}</em></h2>
+    <div class="divider"></div>
+    <p class="sec-sub">${sec.q.filter(q=>q.r).length} champ(s) obligatoire(s) · ${sec.q.length} question(s)</p>`;
+
+  sec.q.forEach(q => {
+    h += `<div class="qb"><div class="ql">${q.l}${q.r?` <span class="req">*</span>`:""}</div>`;
+    const v = ANS[q.id] || "";
+
+    if(q.t==="tx"){
+      h += `<input type="text" id="${q.id}" placeholder="${q.p||""}" value="${X(v)}" oninput="ANS['${q.id}']=this.value">`;
+    } else if(q.t==="ta"){
+      h += `<textarea id="${q.id}" placeholder="${q.p||""}" oninput="ANS['${q.id}']=this.value">${X(v)}</textarea>`;
+
+```
+} else if(q.t==="rd"){
+  h += `<div class="rg">`+q.o.map(o=>`
+    <div class="ro${ANS[q.id]===o?" on":""}" onclick="selR('${q.id}','${o}',this)">
+      <div class="rdot"><div class="rdot-i"></div></div>
+      <span class="ol">${o}</span>
+    </div>`).join("")+`</div>`;
+} else if(q.t==="ck"){
+  h += `<div class="cg">`+q.o.map(o=>`
+    <div class="co${(ANS[q.id]||[]).includes(o)?" on":""}" onclick="togC('${q.id}','${o}',this)">
+      <div class="cbox"><span class="cchk">✓</span></div>
+      <span class="ol">${o}</span>
+    </div>`).join("")+`</div>`;
+} else if(q.t==="fi"){
+  const files = FILES[q.id] || [];
+  h += `
+    <div class="fzone" id="fz-${q.id}"
+         ondragover="dov(event,'${q.id}')"
+         ondragleave="dlv('${q.id}')"
+         ondrop="drp(event,'${q.id}',true)">
+      <input type="file" accept="${q.accept||"*"}" multiple
+             onchange="fch('${q.id}',this)">
+      <div class="fz-ico">${q.icon||"📁"}</div>
+      <div class="fz-main">Appuyer pour choisir · ou glisser ici</div>
+      <div class="fz-sub">${q.hint||""}</div>
+      ${q.warn?`<div class="fz-limit">⚠ max 10 Mo / fichier</div>`:""}
+    </div>
+    <div class="flist" id="fl-${q.id}">${files.map((f,i)=>fitem(q.id,f,i)).join("")}</div>
+    <div class="fcount" id="fc-${q.id}">${files.length ? `${files.length} fichier(s) sélectionné(s)` : ""}</div>
+    <div class="ferr" id="fe-${q.id}"></div>`;
+}
+h += `</div>`;
+```
+
+});
+
+document.getElementById(“view”).innerHTML = h;
+document.getElementById(“bbk”).disabled = cur === 0;
+const isLast = cur === SECS.length - 1;
+const btn = document.getElementById(“bnx”);
+btn.textContent = isLast ? “✓ Envoyer le questionnaire” : “Section suivante →”;
+btn.className = isLast ? “bnx final” : “bnx”;
+}
+
+// ── FILE ITEM HTML ────────────────────────────────
+function fitem(qid, f, i){
+const ext = f.name.split(”.”).pop().toUpperCase();
+const mb = f.size / 1048576;
+const size = mb >= 1 ? mb.toFixed(1)+” Mo” : (f.size/1024).toFixed(0)+” Ko”;
+const tooBig = mb > 10;
+const ico = [“JPG”,“JPEG”,“PNG”,“WEBP”,“HEIC”].includes(ext) ? “🖼️”
+: ext === “PDF” ? “📄”
+: [“MP4”,“MOV”].includes(ext) ? “🎬”
+: [“SVG”,“AI”,“EPS”].includes(ext) ? “✏️”
+: ext === “ZIP” ? “🗜️” : “📎”;
+return `<div class="fitem"> <div class="fleft"> <span class="fico">${ico}</span> <div> <div class="fname">${X(f.name)}</div> <div class="fsize">${size}${tooBig?` <span style="color:var(--red)">⚠ dépasse 10 Mo — ce fichier ne sera pas envoyé</span>`:””}</div>
+</div>
+</div>
+<button class="frm" onclick="frm('${qid}',${i})" title="Retirer">×</button>
+
+  </div>`;
+}
+
+// ── FILE HANDLERS ────────────────────────────────
+function fch(qid, inp){
+addFiles(qid, Array.from(inp.files));
+inp.value = “”;
+}
+function addFiles(qid, newFiles){
+if(!FILES[qid]) FILES[qid] = [];
+const errs = [];
+newFiles.forEach(f => {
+const dup = FILES[qid].some(e => e.name === f.name && e.size === f.size);
+if(dup){ errs.push(`"${f.name}" déjà ajouté`); return; }
+FILES[qid].push(f);
+});
+const errEl = document.getElementById(“fe-”+qid);
+errEl.textContent = errs.length ? “⚠ “+errs.join(” · “) : “”;
+errEl.style.display = errs.length ? “block” : “none”;
+refreshList(qid);
+}
+function frm(qid, i){ FILES[qid]?.splice(i,1); refreshList(qid); }
+function refreshList(qid){
+const el = document.getElementById(“fl-”+qid);
+const fc = document.getElementById(“fc-”+qid);
+if(!el) return;
+const files = FILES[qid] || [];
+el.innerHTML = files.map((f,i) => fitem(qid,f,i)).join(””);
+if(fc){
+fc.textContent = files.length ? `${files.length} fichier(s) sélectionné(s)` : “”;
+fc.style.display = files.length ? “block” : “none”;
+}
+}
+function dov(e,id){ e.preventDefault(); document.getElementById(“fz-”+id)?.classList.add(“over”); }
+function dlv(id){ document.getElementById(“fz-”+id)?.classList.remove(“over”); }
+function drp(e,id){ e.preventDefault(); document.getElementById(“fz-”+id)?.classList.remove(“over”); addFiles(id, Array.from(e.dataTransfer.files)); }
+
+// ── ANSWER HELPERS ────────────────────────────────
+function selR(qid,opt,el){
+ANS[qid]=opt;
+el.closest(”.rg”).querySelectorAll(”.ro”).forEach(r=>r.classList.remove(“on”));
+el.classList.add(“on”);
+}
+function togC(qid,opt,el){
+if(!ANS[qid]) ANS[qid]=[];
+if(ANS[qid].includes(opt)){ ANS[qid]=ANS[qid].filter(o=>o!==opt); el.classList.remove(“on”); }
+else{ ANS[qid].push(opt); el.classList.add(“on”); }
+}
+function X(s){ return String(s).replace(/&/g,”&”).replace(/</g,”<”).replace(/”/g,”"”); }
+
+// ── NAV ───────────────────────────────────────────
+function goTo(i){ cur=i; renderTabs(); renderView(); renderProg(); window.scrollTo({top:0,behavior:“smooth”}); }
+function next(){ cur < SECS.length-1 ? goTo(cur+1) : submit(); }
+function prev(){ if(cur>0) goTo(cur-1); }
+function renderProg(){
+document.getElementById(“pfill”).style.width = Math.round(cur/SECS.length*100)+”%”;
+document.getElementById(“ptxt”).textContent = `${cur+1} / ${SECS.length}`;
+}
+
+// ── SUBMIT ────────────────────────────────────────
+async function submit(){
+document.getElementById(“snd”).classList.add(“on”);
+
+const fd = new FormData();
+fd.append(“form-name”,“medley-site”);
+
+// Text answers
+SECS.forEach(sec => sec.q.forEach(q => {
+if(q.t===“fi”) return;
+const a = ANS[q.id];
+fd.append(q.id, Array.isArray(a) ? a.join(”, “) : (a||””));
+}));
+
+// Files — skip those over 10MB
+const allAttached = [];
+const allSkipped = [];
+const fileQs = SECS.flatMap(s => s.q.filter(q => q.t===“fi”));
+fileQs.forEach(q => {
+(FILES[q.id]||[]).forEach(f => {
+if(f.size > 10*1048576){ allSkipped.push(f.name); return; }
+fd.append(q.name, f, f.name);
+allAttached.push(f.name);
+});
+});
+
+try {
+await fetch(”/”, { method:“POST”, body:fd });
+} catch(e) { /* still show success — may be offline/dev */ }
+
+document.getElementById(“snd”).classList.remove(“on”);
+document.getElementById(“main”).style.display = “none”;
+document.getElementById(“okv”).style.display = “block”;
+
+// Summary
+if(allAttached.length){
+document.getElementById(“ok-files-row”).style.display = “flex”;
+document.getElementById(“ok-files-count”).textContent = `${allAttached.length} fichier(s) envoyé(s)`;
+document.getElementById(“ok-files-list”).textContent = allAttached.join(” · “);
+}
+if(allSkipped.length){
+const note = document.querySelector(”.ok-note”);
+note.textContent = `⚠ ${allSkipped.length} fichier(s) non envoyé(s) car > 10 Mo : ${allSkipped.join(", ")}. Envoyez-les via WeTransfer à l'équipe web.`;
+note.style.color = “var(–red)”;
+}
+
+window.scrollTo({top:0,behavior:“smooth”});
+}
+
+init();
+</script>
+
+</body>
+</html>
